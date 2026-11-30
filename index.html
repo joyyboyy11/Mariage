@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paulele, j’ai une question</title>
+<meta name="description" content="Une question pour Paulele Marem Dia.">
+<meta name="theme-color" content="#140a24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Figtree:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="verrou">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="lueur" id="lueur" aria-hidden="true"></div>
+<div class="coeurs" id="coeurs" aria-hidden="true"></div>
+<button class="son" id="son" aria-label="Activer la musique" hidden>♪</button>
+<audio id="musique" loop preload="metadata"><source src="audio/musique.mp3" type="audio/mpeg"></audio>
+
+<div class="intro" id="intro">
+  <p class="eyebrow">Un message pour</p>
+  <h1 class="intro-nom">Paulele</h1>
+  <button class="enveloppe" id="ouvrir" aria-label="Ouvrir le message">
+    <svg viewBox="0 0 120 84" width="120" height="84" aria-hidden="true"><rect x="2" y="2" width="116" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 6l56 40L116 6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M60 58c-9-7-14-11-14-16a7 7 0 0114-2 7 7 0 0114 2c0 5-5 9-14 16z" fill="#f0a9b4"/></svg>
+    <span>Touche pour ouvrir</span>
+  </button>
+</div>
+
+<main>
+  <section class="hero" id="haut">
+    <div class="hero-txt reveal">
+      <p class="eyebrow">Une question pour toi</p>
+      <h1>Paulele <em>Marem</em> Dia</h1>
+      <p class="lead">J’ai construit cette page rien que pour toi, parce qu’il y a quelque chose que j’ai envie de te dire depuis longtemps. Prends ton temps, et fais défiler.</p>
+      <a class="btn" href="#histoire">Commencer</a>
+    </div>
+    <figure class="arche reveal" id="tilt"><img src="images/paulele-1.jpg" alt="Paulele en chemise rouge" width="800" height="1000"></figure>
+    <a class="defile" href="#histoire" aria-label="Défiler vers la suite"><span></span></a>
+  </section>
+
+  <div class="bande" aria-hidden="true"><div><span>Paulele ♥ Marem ♥ Dia ♥ Paulele ♥ Marem ♥ Dia ♥ </span><span>Paulele ♥ Marem ♥ Dia ♥ Paulele ♥ Marem ♥ Dia ♥ </span></div></div>
+
+  <section class="histoire" id="histoire">
+    <header class="titre reveal"><p class="eyebrow">Chapitre un</p><h2>Notre histoire</h2></header>
+    <div class="fil">
+      <article class="reveal"><span class="num">01</span><h3>Le jour où tu es entrée dans ma vie</h3><p>Je ne savais pas encore que ce jour-là allait tout changer. J’ai remarqué ton regard, ta façon d’être, et quelque chose en moi a dit : « Elle, c’est différent. »</p></article>
+      <article class="reveal"><span class="num">02</span><h3>Quand j’ai su</h3><p>Rien de spectaculaire : un rire, une conversation qui n’en finissait pas, une évidence. Avec toi, tout devient plus simple et plus lumineux. Tu es belle, oui, mais surtout tu es ma paix.</p></article>
+      <article class="reveal"><span class="num">03</span><h3>Tout ce que nous avons traversé</h3><p>Les bons jours, les jours plus durs, les fous rires, les silences qui disent tout. À chaque étape tu es restée, et à chaque étape je t’ai choisie à nouveau.</p></article>
+      <article class="reveal"><span class="num">04</span><h3>Aujourd’hui</h3><p>Je n’imagine plus mes lendemains sans toi. Alors ce soir, je n’ai plus envie d’attendre.</p></article>
+    </div>
+  </section>
+
+  <section class="galerie" id="galerie">
+    <header class="titre reveal"><p class="eyebrow">Chapitre deux</p><h2>Toi, simplement</h2></header>
+    <div class="mosaique reveal" id="mosaique">
+      <button class="vignette grande" data-i="0" aria-label="Agrandir la photo : Ton regard"><img src="images/paulele-2.jpg" alt="Paulele" loading="lazy" width="800" height="1000"><span>Ton regard</span></button>
+      <button class="vignette" data-i="1" aria-label="Agrandir la photo : Ton style"><img src="images/paulele-3.jpg" alt="Paulele" loading="lazy" width="800" height="1000"><span>Ton style</span></button>
+      <button class="vignette" data-i="2" aria-label="Agrandir la photo : Ta lumière"><img src="images/paulele-1.jpg" alt="Paulele" loading="lazy" width="800" height="1000"><span>Ta lumière</span></button>
+    </div>
+    <p class="indice reveal">Touche une photo pour l’agrandir</p>
+  </section>
+
+  <section class="compteur" id="compteur" hidden>
+    <p class="eyebrow reveal">Ensemble depuis</p>
+    <div class="chiffres reveal" id="chiffres"></div>
+    <p class="reveal petit">…et chaque seconde, je le referais.</p>
+  </section>
+
+  <section class="lettre" id="lettre">
+    <header class="titre reveal"><p class="eyebrow">Chapitre trois</p><h2>Une lettre pour toi</h2></header>
+    <div class="papier reveal"><p id="texte-lettre" data-texte="Ma chérie, je ne suis pas très doué avec les grands discours, alors je vais te dire les choses simplement. Tu as rendu mes jours plus doux, mes rêves plus grands et mon cœur plus calme. Avec toi, je me sens chez moi. Je veux continuer à t’écouter, te soutenir, rire avec toi, et construire notre vie, pas à pas, main dans la main."></p><span class="sign">— Ton futur mari</span></div>
+  </section>
+
+  <section class="promesses" id="promesses">
+    <header class="titre reveal"><p class="eyebrow">Chapitre quatre</p><h2>Ce que je te promets</h2></header>
+    <ul class="cartes">
+      <li class="reveal"><span>I</span><h3>Te faire rire</h3><p>Chaque jour, même les jours gris.</p></li>
+      <li class="reveal"><span>II</span><h3>Te protéger</h3><p>Être ton soutien, dans les joies comme dans les épreuves.</p></li>
+      <li class="reveal"><span>III</span><h3>Te choisir</h3><p>Aujourd’hui, demain, et toute la vie.</p></li>
+    </ul>
+  </section>
+
+  <section class="question" id="question">
+    <svg class="bague" viewBox="0 0 80 100" width="80" height="100" aria-hidden="true"><path d="M40 4l10 12-10 12-10-12z" fill="#f6dfb8" fill-opacity=".25" stroke="#e9c98f" stroke-width="2"/><circle cx="40" cy="64" r="28" fill="none" stroke="#e9c98f" stroke-width="3"/></svg>
+    <h2 class="reveal">Paulele, veux-tu m’épouser ?</h2>
+    <p class="reveal">Réponds avec ton cœur.</p>
+    <div class="choix" id="choix">
+      <button class="btn oui" id="oui">Oui !</button>
+      <button class="btn non" id="non">Non</button>
+    </div>
+  </section>
+</main>
+
+<div class="reponse" id="reponse" role="dialog" aria-modal="true" aria-labelledby="rep-titre" hidden>
+  <img src="images/paulele-1.jpg" alt="">
+  <h2 id="rep-titre">Tu as dit oui !</h2>
+  <p>Tu viens de faire de moi la personne la plus heureuse du monde. Je promets de t’aimer, de te respecter, de te faire rire et de te choisir chaque jour, pour toute la vie. Merci d’être toi, Paulele. Je t’aime.</p>
+  <span class="sign">Ton futur mari</span>
+  <div class="actions"><a class="btn plein" id="partager" target="_blank" rel="noopener">Annoncer la bonne nouvelle</a><button class="btn" id="rejouer">Revoir la page</button></div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie" hidden>
+  <button class="lb-x" id="lb-x" aria-label="Fermer">×</button>
+  <button class="lb-n prec" id="lb-prec" aria-label="Photo précédente">←</button>
+  <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-n suiv" id="lb-suiv" aria-label="Photo suivante">→</button>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+</body>
+</html>
