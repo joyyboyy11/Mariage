@@ -1,1 +1,1 @@
-Place ici ton fichier musique.mp3 (une chanson qui compte pour vous). Le bouton musique apparaîtra automatiquement.
+musique.mp3 = mélodie romantique originale (piano). Pour la remplacer par votre chanson, mets simplement ton fichier ici sous le même nom : musique.mp3

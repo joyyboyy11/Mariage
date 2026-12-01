@@ -6,28 +6,34 @@
 <title>Paulele, j’ai une question</title>
 <meta name="description" content="Une question pour Paulele Marem Dia.">
 <meta name="theme-color" content="#140a24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paulele, j’ai une question">
+<meta property="og:description" content="Une page faite rien que pour toi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Figtree:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/paulele-1.jpg">
 <link rel="stylesheet" href="style.css">
+<noscript><style>.reveal,.rep-el{opacity:1!important;transform:none!important}.intro{display:none!important}body.verrou{overflow:auto!important}</style></noscript>
 </head>
-<body class="verrou">
+<body class="verrou intro-on">
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="lueur" id="lueur" aria-hidden="true"></div>
 <div class="coeurs" id="coeurs" aria-hidden="true"></div>
-<button class="son" id="son" aria-label="Activer la musique" hidden>♪</button>
+<button class="son" id="son" type="button" aria-label="Activer la musique" aria-pressed="false" hidden>♪</button>
 <audio id="musique" loop preload="metadata"><source src="audio/musique.mp3" type="audio/mpeg"></audio>
 
 <div class="intro" id="intro">
   <p class="eyebrow">Un message pour</p>
-  <h1 class="intro-nom">Paulele</h1>
-  <button class="enveloppe" id="ouvrir" aria-label="Ouvrir le message">
+  <p class="intro-nom">Paulele</p>
+  <button class="enveloppe" id="ouvrir" type="button" aria-label="Ouvrir le message">
     <svg viewBox="0 0 120 84" width="120" height="84" aria-hidden="true"><rect x="2" y="2" width="116" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 6l56 40L116 6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M60 58c-9-7-14-11-14-16a7 7 0 0114-2 7 7 0 0114 2c0 5-5 9-14 16z" fill="#f0a9b4"/></svg>
     <span>Touche pour ouvrir</span>
   </button>
 </div>
 
-<main>
+<main id="contenu">
   <section class="hero" id="haut">
     <div class="hero-txt reveal">
       <p class="eyebrow">Une question pour toi</p>
@@ -35,7 +41,9 @@
       <p class="lead">J’ai construit cette page rien que pour toi, parce qu’il y a quelque chose que j’ai envie de te dire depuis longtemps. Prends ton temps, et fais défiler.</p>
       <a class="btn" href="#histoire">Commencer</a>
     </div>
-    <figure class="arche reveal" id="tilt"><img src="images/paulele-1.jpg" alt="Paulele en chemise rouge" width="800" height="1000"></figure>
+    <div class="tilt-wrap reveal">
+      <figure class="arche" id="tilt"><img src="images/paulele-1.jpg" alt="Paulele, en chemise rouge sur un canapé vert" width="800" height="1000" fetchpriority="high" decoding="async"></figure>
+    </div>
     <a class="defile" href="#histoire" aria-label="Défiler vers la suite"><span></span></a>
   </section>
 
@@ -54,9 +62,9 @@
   <section class="galerie" id="galerie">
     <header class="titre reveal"><p class="eyebrow">Chapitre deux</p><h2>Toi, simplement</h2></header>
     <div class="mosaique reveal" id="mosaique">
-      <button class="vignette grande" data-i="0" aria-label="Agrandir la photo : Ton regard"><img src="images/paulele-2.jpg" alt="Paulele" loading="lazy" width="800" height="1000"><span>Ton regard</span></button>
-      <button class="vignette" data-i="1" aria-label="Agrandir la photo : Ton style"><img src="images/paulele-3.jpg" alt="Paulele" loading="lazy" width="800" height="1000"><span>Ton style</span></button>
-      <button class="vignette" data-i="2" aria-label="Agrandir la photo : Ta lumière"><img src="images/paulele-1.jpg" alt="Paulele" loading="lazy" width="800" height="1000"><span>Ta lumière</span></button>
+      <button class="vignette grande" type="button" aria-label="Agrandir la photo : Ton regard"><img src="images/paulele-2.jpg" alt="Paulele, les mains derrière la tête, en haut vert" loading="lazy" decoding="async" width="800" height="1000"><span>Ton regard</span></button>
+      <button class="vignette" type="button" aria-label="Agrandir la photo : Ton style"><img src="images/paulele-3.jpg" alt="Paulele, en tenue léopard sur un canapé" loading="lazy" decoding="async" width="800" height="1000"><span>Ton style</span></button>
+      <button class="vignette" type="button" aria-label="Agrandir la photo : Ta lumière"><img src="images/paulele-hero.jpg" alt="Paulele, en chemise rouge" loading="lazy" decoding="async" width="700" height="700"><span>Ta lumière</span></button>
     </div>
     <p class="indice reveal">Touche une photo pour l’agrandir</p>
   </section>
@@ -69,11 +77,28 @@
 
   <section class="lettre" id="lettre">
     <header class="titre reveal"><p class="eyebrow">Chapitre trois</p><h2>Une lettre pour toi</h2></header>
-    <div class="papier reveal"><p id="texte-lettre" data-texte="Ma chérie, je ne suis pas très doué avec les grands discours, alors je vais te dire les choses simplement. Tu as rendu mes jours plus doux, mes rêves plus grands et mon cœur plus calme. Avec toi, je me sens chez moi. Je veux continuer à t’écouter, te soutenir, rire avec toi, et construire notre vie, pas à pas, main dans la main."></p><span class="sign">— Ton futur mari</span></div>
+    <div class="papier reveal"><p id="texte-lettre">Ma chérie, je ne suis pas très doué avec les grands discours, alors je vais te dire les choses simplement. Tu as rendu mes jours plus doux, mes rêves plus grands et mon cœur plus calme. Avec toi, je me sens chez moi. Je veux continuer à t’écouter, te soutenir, rire avec toi, et construire notre vie, pas à pas, main dans la main.</p><span class="sign">— Ton futur mari</span></div>
+  </section>
+
+  <section class="raisons" id="raisons">
+    <header class="titre reveal"><p class="eyebrow">Chapitre quatre</p><h2>10 raisons de t’aimer</h2></header>
+    <ul class="flip">
+      <li class="reveal"><button class="carte" type="button" aria-pressed="false" aria-label="Raison 1 : touche pour la découvrir"><span class="int"><span class="face avant"><b>1</b><i>♥</i></span><span class="face dos">Ton sourire, qui illumine mes journées les plus grises.</span></span></button></li>
+      <li class="reveal"><button class="carte" type="button" aria-pressed="false" aria-label="Raison 2 : touche pour la découvrir"><span class="int"><span class="face avant"><b>2</b><i>♥</i></span><span class="face dos">Ta façon de me comprendre sans que je dise un mot.</span></span></button></li>
+      <li class="reveal"><button class="carte" type="button" aria-pressed="false" aria-label="Raison 3 : touche pour la découvrir"><span class="int"><span class="face avant"><b>3</b><i>♥</i></span><span class="face dos">Ta force, qui m’inspire chaque jour.</span></span></button></li>
+      <li class="reveal"><button class="carte" type="button" aria-pressed="false" aria-label="Raison 4 : touche pour la découvrir"><span class="int"><span class="face avant"><b>4</b><i>♥</i></span><span class="face dos">Ton rire, mon son préféré au monde.</span></span></button></li>
+      <li class="reveal"><button class="carte" type="button" aria-pressed="false" aria-label="Raison 5 : touche pour la découvrir"><span class="int"><span class="face avant"><b>5</b><i>♥</i></span><span class="face dos">Ta douceur, quand j’en ai le plus besoin.</span></span></button></li>
+      <li class="reveal"><button class="carte" type="button" aria-pressed="false" aria-label="Raison 6 : touche pour la découvrir"><span class="int"><span class="face avant"><b>6</b><i>♥</i></span><span class="face dos">Ta beauté, évidente, mais surtout celle de ton cœur.</span></span></button></li>
+      <li class="reveal"><button class="carte" type="button" aria-pressed="false" aria-label="Raison 7 : touche pour la découvrir"><span class="int"><span class="face avant"><b>7</b><i>♥</i></span><span class="face dos">Ta façon de croire en moi, toujours.</span></span></button></li>
+      <li class="reveal"><button class="carte" type="button" aria-pressed="false" aria-label="Raison 8 : touche pour la découvrir"><span class="int"><span class="face avant"><b>8</b><i>♥</i></span><span class="face dos">Ta présence : à tes côtés, je suis chez moi.</span></span></button></li>
+      <li class="reveal"><button class="carte" type="button" aria-pressed="false" aria-label="Raison 9 : touche pour la découvrir"><span class="int"><span class="face avant"><b>9</b><i>♥</i></span><span class="face dos">Ton courage dans les moments difficiles.</span></span></button></li>
+      <li class="reveal"><button class="carte" type="button" aria-pressed="false" aria-label="Raison 10 : touche pour la découvrir"><span class="int"><span class="face avant"><b>10</b><i>♥</i></span><span class="face dos">Parce que, tout simplement, c’est toi.</span></span></button></li>
+    </ul>
+    <p class="fin-raisons" id="fin-raisons" aria-live="polite"></p>
   </section>
 
   <section class="promesses" id="promesses">
-    <header class="titre reveal"><p class="eyebrow">Chapitre quatre</p><h2>Ce que je te promets</h2></header>
+    <header class="titre reveal"><p class="eyebrow">Chapitre cinq</p><h2>Ce que je te promets</h2></header>
     <ul class="cartes">
       <li class="reveal"><span>I</span><h3>Te faire rire</h3><p>Chaque jour, même les jours gris.</p></li>
       <li class="reveal"><span>II</span><h3>Te protéger</h3><p>Être ton soutien, dans les joies comme dans les épreuves.</p></li>
@@ -83,27 +108,35 @@
 
   <section class="question" id="question">
     <svg class="bague" viewBox="0 0 80 100" width="80" height="100" aria-hidden="true"><path d="M40 4l10 12-10 12-10-12z" fill="#f6dfb8" fill-opacity=".25" stroke="#e9c98f" stroke-width="2"/><circle cx="40" cy="64" r="28" fill="none" stroke="#e9c98f" stroke-width="3"/></svg>
-    <h2 class="reveal">Paulele, veux-tu m’épouser ?</h2>
+    <h2 class="reveal">Paulele, veux-tu m’épouser&nbsp;?</h2>
     <p class="reveal">Réponds avec ton cœur.</p>
     <div class="choix" id="choix">
-      <button class="btn oui" id="oui">Oui !</button>
-      <button class="btn non" id="non">Non</button>
+      <button class="btn oui" id="oui" type="button">Oui&nbsp;!</button>
+      <button class="btn non" id="non" type="button">Non</button>
     </div>
   </section>
 </main>
 
 <div class="reponse" id="reponse" role="dialog" aria-modal="true" aria-labelledby="rep-titre" hidden>
-  <img src="images/paulele-1.jpg" alt="">
-  <h2 id="rep-titre">Tu as dit oui !</h2>
-  <p>Tu viens de faire de moi la personne la plus heureuse du monde. Je promets de t’aimer, de te respecter, de te faire rire et de te choisir chaque jour, pour toute la vie. Merci d’être toi, Paulele. Je t’aime.</p>
-  <span class="sign">Ton futur mari</span>
-  <div class="actions"><a class="btn plein" id="partager" target="_blank" rel="noopener">Annoncer la bonne nouvelle</a><button class="btn" id="rejouer">Revoir la page</button></div>
+  <div class="rep-contenu">
+    <svg class="anneaux rep-el" style="--d:0" viewBox="0 0 120 70" width="120" height="70" aria-hidden="true"><circle class="a1" cx="46" cy="38" r="22" fill="none" stroke="#e9c98f" stroke-width="3"/><circle class="a2" cx="74" cy="38" r="22" fill="none" stroke="#f0a9b4" stroke-width="3"/><path d="M60 6l7 8-7 8-7-8z" fill="#f6dfb8" fill-opacity=".35" stroke="#e9c98f" stroke-width="1.5"/></svg>
+    <div class="halo rep-el" style="--d:1"><img src="images/paulele-1.jpg" alt="" width="136" height="136"></div>
+    <p class="rep-sur rep-el" style="--d:2">Le plus beau des oui</p>
+    <h2 id="rep-titre" class="rep-el" style="--d:3">Tu as dit oui&nbsp;!</h2>
+    <p class="rep-date rep-el" style="--d:4" id="rep-date"></p>
+    <p class="rep-msg rep-el" style="--d:5">Tu viens de faire de moi la personne la plus heureuse du monde. Je promets de t’aimer, de te respecter, de te faire rire et de te choisir chaque jour, pour toute la vie. Merci d’être toi, Paulele. Je t’aime.</p>
+    <span class="sign rep-el" style="--d:6">Ton futur mari</span>
+    <div class="rep-carte rep-el" style="--d:7"><small>Et maintenant…</small><span id="rdv"></span></div>
+    <p class="rep-chrono rep-el" style="--d:8">Fiancés depuis <b id="rep-chrono">00:00</b></p>
+    <div class="actions rep-el" style="--d:9"><a class="btn plein" id="partager" target="_blank" rel="noopener">Annoncer la bonne nouvelle</a><button class="btn" id="encore" type="button">Encore des feux d’artifice</button><button class="btn" id="rejouer" type="button">Revoir la page</button></div>
+  </div>
 </div>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie" hidden>
-  <button class="lb-x" id="lb-x" aria-label="Fermer">×</button>
-  <button class="lb-n prec" id="lb-prec" aria-label="Photo précédente">←</button>
+  <button class="lb-x" id="lb-x" type="button" aria-label="Fermer">×</button>
+  <button class="lb-n prec" id="lb-prec" type="button" aria-label="Photo précédente">←</button>
   <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
-  <button class="lb-n suiv" id="lb-suiv" aria-label="Photo suivante">→</button>
+  <button class="lb-n suiv" id="lb-suiv" type="button" aria-label="Photo suivante">→</button>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="script.js"></script>
