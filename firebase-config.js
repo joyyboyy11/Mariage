@@ -1,9 +1,9 @@
-// Colle ici la configuration de ton projet Firebase
-// (Console Firebase > Paramètres du projet > Tes applications > Web)
-window.FIREBASE_CONFIG = {
-  apiKey: "VOTRE_API_KEY",
-  authDomain: "VOTRE_PROJET.firebaseapp.com",
-  databaseURL: "https://VOTRE_PROJET-default-rtdb.firebaseio.com",
-  projectId: "VOTRE_PROJET",
-  appId: "VOTRE_APP_ID"
+const firebaseConfig = {
+  apiKey: "AIzaSyCOETQUnP1HWiKV-nw2YhEgkzWWVju17rI",
+  authDomain: "e--votee.firebaseapp.com",
+  projectId: "e--votee",
+  storageBucket: "e--votee.firebasestorage.app",
+  messagingSenderId: "916221538672",
+  appId: "1:916221538672:web:59b7daaf6c60ff8bbd9fb5",
+  measurementId: "G-VQS15BQBBN"
 };
