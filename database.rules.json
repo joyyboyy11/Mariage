@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || data.child('players/p0/uid').val() === auth.uid || data.child('players/p1/uid').val() === auth.uid || !data.child('players/p1/uid').exists())"
+      }
+    }
+  }
+}
