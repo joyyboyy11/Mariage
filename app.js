@@ -418,9 +418,13 @@ $("code").addEventListener("input",function(){this.value=this.value.toUpperCase(
 function boot(){
   $("name").value=load("en_name");
   renderChips();
-  var cfg=window.FIREBASE_CONFIG;
-  if(!cfg||String(cfg.apiKey).indexOf("VOTRE")===0){show("config");return}
-  try{firebase.initializeApp(cfg);db=firebase.database()}catch(e){show("config");return}
+  var cfg=window.FIREBASE_CONFIG, why="";
+  if(!cfg) why="Le fichier firebase-config.js est introuvable ou vide. Vérifie qu’il est bien déployé à côté de index.html, puis vide le cache (Ctrl+F5).";
+  else if(String(cfg.apiKey||"").indexOf("VOTRE")===0||String(cfg.databaseURL||"").indexOf("VOTRE")>=0) why="Les valeurs « VOTRE_… » de firebase-config.js n’ont pas été remplacées, ou l’ancienne version du fichier est encore en ligne (vide le cache).";
+  else if(typeof firebase==="undefined") why="Le SDK Firebase n’a pas pu se charger (connexion, bloqueur de publicités ou réseau). Recharge la page.";
+  else if(!cfg.databaseURL) why="Il manque databaseURL dans firebase-config.js. Crée d’abord la Realtime Database, puis recopie la config : l’URL s’y ajoute.";
+  else { try{firebase.initializeApp(cfg);db=firebase.database()}catch(e){why="Erreur Firebase : "+e.message} }
+  if(why){$("cfgWhy").textContent=why;show("config");return}
   firebase.auth().signInAnonymously().then(function(cred){
     uid=cred.user.uid;
     var urlRoom=(new URLSearchParams(location.search).get("room")||"").toUpperCase();
