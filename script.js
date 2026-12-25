@@ -6,7 +6,6 @@
 
   /* ✏️ PERSONNALISATION ------------------------------------------------- */
   var DEPUIS = "";   // Date de votre rencontre (AAAA-MM-JJ), ex. "2023-05-14". Laisse vide pour masquer le compteur.
-  var RDV = "Rendez-vous ce soir. Mets ta plus belle tenue, je m’occupe du reste.";
   var MESSAGE_PARTAGE = "J’ai dit OUI ! 💍❤️";
   /* --------------------------------------------------------------------- */
 
@@ -96,16 +95,10 @@
       enCours = false;
     });
   }, { passive: true });
-  var lueur = $("lueur"), tilt = $("tilt");
+  var lueur = $("lueur");
   addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse") return;
-    lueur.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
-    if (calme) return;
-    var r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    tilt.style.transform = (Math.abs(x) < 1.2 && Math.abs(y) < 1.2)
-      ? "perspective(800px) rotateY(" + x * 8 + "deg) rotateX(" + -y * 8 + "deg)" : "";
+    if (e.pointerType === "mouse") lueur.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
   }, { passive: true });
-  document.documentElement.addEventListener("mouseleave", function () { tilt.style.transform = ""; });
 
   /* ---------- Cœurs flottants ---------- */
   if (!calme) for (var k = 0; k < 14; k++) {
@@ -117,40 +110,6 @@
     c.style.animationDelay = -Math.random() * 20 + "s";
     $("coeurs").appendChild(c);
   }
-
-  /* ---------- Galerie : agrandissement, clavier et balayage ---------- */
-  var vign = Array.prototype.slice.call(document.querySelectorAll(".vignette")), cur = 0, lb = $("lightbox");
-  function voir(i) {
-    cur = (i + vign.length) % vign.length;
-    var im = vign[cur].querySelector("img");
-    $("lb-img").src = im.currentSrc || im.src; $("lb-img").alt = im.alt;
-    $("lb-cap").textContent = vign[cur].querySelector("span").textContent;
-  }
-  function ouvrirLb(i) { voir(i); lb.hidden = false; document.body.classList.add("verrou"); $("lb-x").focus(); }
-  function fermerLb() { lb.hidden = true; document.body.classList.remove("verrou"); vign[cur].focus(); }
-  vign.forEach(function (b, i) { b.addEventListener("click", function () { ouvrirLb(i); }); });
-  $("lb-x").addEventListener("click", fermerLb);
-  $("lb-prec").addEventListener("click", function () { voir(cur - 1); });
-  $("lb-suiv").addEventListener("click", function () { voir(cur + 1); });
-  lb.addEventListener("click", function (e) { if (e.target === lb) fermerLb(); });
-  var x0 = null;
-  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", function (e) {
-    if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) voir(cur + (dx < 0 ? 1 : -1));
-  });
-  addEventListener("keydown", function (e) {
-    if (lb.hidden) return;
-    if (e.key === "Escape") fermerLb();
-    else if (e.key === "ArrowLeft") voir(cur - 1);
-    else if (e.key === "ArrowRight") voir(cur + 1);
-    else if (e.key === "Tab") { // garde le focus dans la fenêtre
-      var f = [$("lb-x"), $("lb-prec"), $("lb-suiv")], i = f.indexOf(document.activeElement);
-      e.preventDefault();
-      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
-    }
-  });
 
   /* ---------- 10 raisons : cartes qui se retournent ---------- */
   var cartes = document.querySelectorAll(".carte");
@@ -246,7 +205,6 @@
 
   /* ---------- Page « Oui » ---------- */
   $("partager").href = "https://wa.me/?text=" + encodeURIComponent(MESSAGE_PARTAGE);
-  $("rdv").textContent = RDV;
   var rep = $("reponse"), chrono = null;
   function fmt(s) {
     var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, p = function (v) { return (v < 10 ? "0" : "") + v; };
